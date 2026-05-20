@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>嫩黄历</title>
+    <style>
+      :root {
+        --bg: #f4efe4;
+        --paper: #fffaf0;
+        --paper-2: #f9f4ea;
+        --ink: #2f281f;
+        --muted: #655947;
+        --line: #ded2bb;
+        --green: #24382f;
+        --green-2: #4c5b50;
+        --gold: #ffe082;
+        --gold-2: #c89525;
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #f8f3e8 0%, #f2eadc 46%, #e8decf 100%);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      button,
+      select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      .page {
+        min-height: 100vh;
+        padding: 24px 16px;
+      }
+
+      .wrap {
+        max-width: 430px;
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        color: #6c7468;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 22px 60px rgba(73, 56, 34, 0.14);
+        padding: 20px;
+      }
+
+      .stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      .hero {
+        background: linear-gradient(160deg, #fff4a8 0%, #ffe082 54%, #f7c957 100%);
+        color: var(--green);
+        border-radius: 14px;
+        padding: 22px;
+      }
+
+      .hero-kicker {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 46px;
+        color: #6b5117;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        color: var(--green);
+        font-size: 48px;
+        line-height: 1.05;
+        font-weight: 950;
+      }
+
+      h2 {
+        font-size: 24px;
+        line-height: 1.25;
+        font-weight: 950;
+      }
+
+      h3 {
+        color: var(--green);
+        font-size: 16px;
+        font-weight: 950;
+      }
+
+      .copy {
+        margin-top: 14px;
+        color: #5b4220;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .body-copy {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .feature-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 20px 0;
+      }
+
+      .feature {
+        padding: 12px 8px;
+        border: 1px solid #e2d7c3;
+        border-radius: 12px;
+        background: #f5eddf;
+        color: var(--green-2);
+        text-align: center;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 46px;
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        background: var(--green);
+        color: var(--paper);
+        box-shadow: 0 10px 24px rgba(36, 56, 47, 0.18);
+        font-size: 14px;
+        font-weight: 800;
+        transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+      }
+
+      .btn:hover {
+        background: #182a22;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-soft {
+        background: #fffdf7;
+        color: var(--green);
+        border: 1px solid #ddd3bd;
+        box-shadow: none;
+      }
+
+      .btn-soft:hover {
+        background: #f8f1e4;
+      }
+
+      .btn-quiet {
+        background: transparent;
+        color: #5f6f63;
+        box-shadow: none;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .label {
+        margin: 22px 0 10px;
+        color: #7b6a51;
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: 0.08em;
+      }
+
+      .pill-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .pill-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fffdf7;
+        color: #3f3325;
+        padding: 10px 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .pill.active {
+        background: var(--green);
+        border-color: var(--green);
+        color: var(--paper);
+      }
+
+      select {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fffdf7;
+        color: var(--ink);
+        outline: 0;
+        padding: 13px 14px;
+        font-size: 14px;
+      }
+
+      select:focus {
+        border-color: var(--gold-2);
+        box-shadow: 0 0 0 2px rgba(184, 137, 58, 0.18);
+      }
+
+      .question-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .badge {
+        border-radius: 999px;
+        background: var(--green);
+        color: var(--paper);
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      .link-btn {
+        border: 0;
+        background: transparent;
+        color: #5f6f63;
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      .progress {
+        height: 8px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e5dccd;
+        margin-bottom: 22px;
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--gold-2);
+        transition: width 180ms ease;
+      }
+
+      .quiz-hint {
+        margin-bottom: 14px;
+        color: #6c7468;
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .options {
+        display: grid;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fffdf7;
+        color: var(--ink);
+        padding: 14px;
+        text-align: left;
+        font-size: 14px;
+        line-height: 1.7;
+        box-shadow: 0 1px 2px rgba(73, 56, 34, 0.05);
+      }
+
+      .option:hover {
+        border-color: var(--gold-2);
+        background: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      .option-index {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: #f0e3ce;
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .result-hero {
+        background: var(--green);
+        color: var(--paper);
+        border: 0;
+      }
+
+      .result-title {
+        margin-top: 12px;
+        color: var(--paper);
+        font-size: 40px;
+        line-height: 1.15;
+        font-weight: 950;
+      }
+
+      .kicker {
+        color: #d9b66a;
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: 0.1em;
+      }
+
+      .meta {
+        margin-top: 8px;
+        color: #e7dac7;
+        font-size: 14px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .tag {
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #f3eadc;
+        padding: 5px 10px;
+        font-size: 12px;
+      }
+
+      .result-copy {
+        margin-top: 18px;
+        color: #f3eadc;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .reason {
+        margin-top: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 12px;
+        color: #fff6dc;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .mini-card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--paper);
+        box-shadow: 0 14px 36px rgba(73, 56, 34, 0.1);
+        padding: 18px;
+      }
+
+      .list {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+        color: #4f473a;
+        font-size: 14px;
+        line-height: 1.9;
+      }
+
+      .patch-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .patch {
+        border: 1px solid #e2d7c3;
+        border-radius: 12px;
+        background: var(--paper-2);
+        padding: 12px;
+        font-size: 14px;
+      }
+
+      .patch-label {
+        color: #6c7468;
+        font-size: 12px;
+      }
+
+      .patch-value {
+        margin-top: 6px;
+        color: var(--green);
+        font-weight: 850;
+      }
+
+      .radar {
+        display: grid;
+        justify-items: center;
+        margin-top: 12px;
+      }
+
+      .radar svg {
+        width: min(100%, 310px);
+        height: auto;
+        display: block;
+      }
+
+      .radar-note {
+        margin-top: 8px;
+        color: #6c7468;
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      .reminder-grid {
+        display: grid;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .reminder-block {
+        border: 1px solid #e2d7c3;
+        border-radius: 12px;
+        background: var(--paper-2);
+        padding: 13px;
+      }
+
+      .reminder-block strong {
+        display: block;
+        color: #6c7468;
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+
+      .swatch {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 1px solid rgba(0, 0, 0, 0.18);
+        border-radius: 999px;
+        vertical-align: -2px;
+        margin-right: 6px;
+      }
+
+      .gold-card {
+        background: var(--gold);
+        border-color: #d9b66a;
+      }
+
+      .gold-card .kicker {
+        color: #5b4220;
+      }
+
+      .large-text {
+        margin-top: 12px;
+        color: var(--green);
+        font-size: 20px;
+        line-height: 1.45;
+        font-weight: 950;
+      }
+
+      .share-card {
+        border: 1px solid #e2d7c3;
+        border-radius: 14px;
+        background: var(--paper-2);
+        padding: 18px;
+      }
+
+      .share-top {
+        display: flex;
+        justify-content: space-between;
+        color: #6c7468;
+        font-size: 12px;
+      }
+
+      .share-title {
+        margin-top: 30px;
+        color: var(--green);
+        font-size: 30px;
+        line-height: 1.2;
+        font-weight: 950;
+      }
+
+      .persona {
+        margin-top: 12px;
+        border-radius: 999px;
+        background: var(--green);
+        color: var(--paper);
+        display: inline-flex;
+        padding: 7px 12px;
+        font-size: 13px;
+        font-weight: 850;
+      }
+
+      .share-row {
+        margin-top: 12px;
+        border: 1px solid #e2d7c3;
+        border-radius: 12px;
+        background: #fffdf7;
+        padding: 13px;
+        color: #4f473a;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .footnote {
+        color: #766b5b;
+        font-size: 12px;
+        line-height: 1.7;
+        text-align: center;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        align-items: end;
+        background: rgba(25, 22, 18, 0.38);
+        padding: 16px;
+      }
+
+      .modal {
+        width: min(430px, 100%);
+        max-height: calc(100vh - 32px);
+        overflow: auto;
+        margin: 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--paper);
+        box-shadow: 0 24px 80px rgba(25, 22, 18, 0.24);
+        padding: 18px;
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .modal-close {
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fffdf7;
+        color: var(--green);
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="wrap">
+        <div class="topbar">
+          <span>嫩黄历</span>
+          <span id="streak">连续查看 1 天</span>
+        </div>
+        <div id="app"></div>
+      </div>
+    </main>
+
+    <script>
+      const zodiacs = ["白羊座", "金牛座", "双子座", "巨蟹座", "狮子座", "处女座", "天秤座", "天蝎座", "射手座", "摩羯座", "水瓶座", "双鱼座"];
+      const mbtis = ["INTJ", "INTP", "ENTJ", "ENTP", "INFJ", "INFP", "ENFJ", "ENFP", "ISTJ", "ISFJ", "ESTJ", "ESFJ", "ISTP", "ISFP", "ESTP", "ESFP"];
+      const modes = [
+        { id: "daily", label: "普通" },
+        { id: "work", label: "上班" },
+        { id: "love", label: "关系" },
+        { id: "money", label: "搞钱" },
+      ];
+      const moods = ["想搞钱", "想变美", "想松弛", "想突破", "想躺平", "想恋爱", "想清醒"];
+      const colors = [
+        { name: "奶油白", hex: "#F8F3DE" },
+        { name: "雾霾蓝", hex: "#8FA8C9" },
+        { name: "淡紫色", hex: "#B9A7E8" },
+        { name: "浅杏色", hex: "#F4C38A" },
+        { name: "橄榄绿", hex: "#8A9A5B" },
+        { name: "芝麻灰", hex: "#8A8680" },
+        { name: "樱花粉", hex: "#F6B7C8" },
+        { name: "热可可棕", hex: "#8B5E3C" },
+        { name: "柠檬黄", hex: "#F4D64E" },
+        { name: "松石绿", hex: "#4FB7A5" },
+      ];
+      const items = ["热饮", "干净袜子", "一支顺手的笔", "靠窗的位置", "帆布包", "耳机", "小面包", "护手霜", "一张便签", "顺路买到的咖啡"];
+      const directions = ["靠窗的位置", "东南方", "离床三米以外", "有光的地方", "离手机远一点的位置", "能坐下喘口气的地方", "北方", "西南方"];
+      const luckyTimes = ["09:30 - 10:30", "11:00 - 12:00", "14:30 - 16:00", "17:20 - 18:10", "20:00 - 21:00", "睡前 20 分钟"];
+      const dosPool = ["洗头", "散步", "写字", "整理桌面", "发作品", "晒太阳", "吃早餐", "回消息", "列清单", "买花", "早睡", "主动开口"];
+      const avoidsPool = ["熬夜", "硬撑", "乱脑补", "冲动买", "过度解释", "无效社交", "深夜网购", "反复试探", "空腹决策", "自我审判", "拖到明天", "带气发言"];
+      const quotes = ["老子：知人者智，自知者明。", "苏格拉底：未经审视的人生不值得过。", "尼采：那些杀不死我的，使我更强大。", "加缪：在隆冬，我终于知道，我身上有一个不可战胜的夏天。", "柏拉图：认识你自己，是智慧的开始。", "亚里士多德：幸福取决于我们自己。"];
+      const painQuestions = ["你现在最该停止自我消耗的地方在哪里", "如果今天只能解决一件事，它应该是什么", "你口中的没事，里面藏了多少事", "你最需要拒绝的人和事是什么", "你是真的想清楚了，还是只是想逃避", "你今天最该放下的执念是什么"];
+
+      const questions = [
+        {
+          q: "今天早上醒来，你更像：",
+          options: [
+            ["正在加载今日人格", { recovery: 3 }],
+            ["表面正常，内心开会", { rumination: 3 }],
+            ["今天可以小小赢一下的人", { action: 2, luck: 1 }],
+            ["醒了但还没同意醒来", { recovery: 2, crazy: 1 }],
+          ],
+        },
+        {
+          q: "如果今天有人问你“最近怎么样”，你会：",
+          options: [
+            ["说挺好的，然后灵魂出走", { recovery: 2 }],
+            ["说还在路上，听起来很有哲理", { rumination: 1, luck: 1 }],
+            ["反问你呢，把球踢回去", { social: 2 }],
+            ["说比昨天好一点，允许小进步", { action: 2, recovery: 1 }],
+          ],
+        },
+        {
+          q: "今天最适合你的好运方式是：",
+          options: [
+            ["突然把一件小事做完", { action: 2, luck: 1 }],
+            ["被人夸一句然后续命", { social: 2, recovery: 1 }],
+            ["刚好避开一场麻烦", { luck: 3 }],
+            ["终于不再和自己较劲", { recovery: 2 }],
+          ],
+        },
+        {
+          q: "今天你的精神电量是：",
+          options: [
+            ["12%，适合省电模式", { recovery: 4 }],
+            ["38%，能做事，别招惹", { action: 1, recovery: 2 }],
+            ["68%，可以处理正事", { action: 3 }],
+            ["90%，今天可以发光", { action: 3, social: 2 }],
+          ],
+        },
+        {
+          q: "今天你最怕发生什么：",
+          options: [
+            ["被临时安排任务", { rumination: 2, recovery: 1 }],
+            ["需要在群里发表意见", { social: 1, rumination: 2 }],
+            ["刚准备躺下就想起待办", { action: 1, rumination: 2 }],
+            ["好不容易有状态又被打断", { action: 2, crazy: 1 }],
+          ],
+        },
+        {
+          q: "如果今天必须选一个护身符，你选：",
+          options: [
+            ["一杯热饮", { recovery: 3 }],
+            ["一个清空待办按钮", { action: 3 }],
+            ["一张不用解释卡", { recovery: 2, social: 1 }],
+            ["一份不用努力的好运", { luck: 3 }],
+          ],
+        },
+        {
+          q: "今天你对人生的态度更接近：",
+          options: [
+            ["先别谈人生，先吃饭", { recovery: 2 }],
+            ["我要从小事里拿回掌控感", { action: 3 }],
+            ["能不能让我静静地赢一下", { luck: 2, recovery: 1 }],
+            ["我想变好，但不要太疼", { action: 1, recovery: 2 }],
+          ],
+        },
+      ].map((item) => ({
+        q: item.q,
+        options: item.options.map(([text, score]) => ({ text, score })),
+      }));
+
+      const resultTypes = [
+        { name: "招财命", code: "MONEY", tags: ["资源靠近", "主动开口", "别低估自己"], when: (s, p) => p.mode === "money" || p.mood === "想搞钱", desc: "今天适合把价值说清楚。机会不会自己长腿跑来，但你伸手接一下，它会靠近一点。" },
+        { name: "桃花命", code: "LOVE?", tags: ["看清关系", "少点脑补", "慢点上头"], when: (s, p) => p.mode === "love" || p.mood === "想恋爱", desc: "今天适合观察关系里的真实信号。真正有用的缘分，会让你更清楚，而不是更拧巴。" },
+        { name: "回血命", code: "HEAL", tags: ["慢慢恢复", "身体优先", "少硬耗"], when: (s) => s.recovery >= 13, desc: "今天最重要的是回血。吃饭、睡觉、整理环境，都是把自己从消耗里捞回来。" },
+        { name: "小爆发命", code: "BOOM", tags: ["短时冲刺", "趁热行动", "过期作废"], when: (s) => s.action >= 11, desc: "今天有一小段能量窗口，适合集中处理一件关键事。别把状态浪费在犹豫上。" },
+        { name: "清醒命", code: "CLEAR", tags: ["看清一点", "问清楚", "少自欺"], when: (s, p) => p.mood === "想清醒" || s.rumination >= 8, desc: "今天适合做判断、看事实、问清楚。清醒不是冷漠，是给自己少挖坑。" },
+        { name: "草稿命", code: "DRAFT", tags: ["先不定稿", "边走边改", "允许粗糙"], when: () => true, desc: "今天不必把自己活成最终版。粗糙也在前进，草稿也算数。" },
+      ];
+
+      const state = {
+        step: "home",
+        params: { mode: "daily", mood: "想清醒", zodiac: "白羊座", mbti: "INFP" },
+        answers: [],
+        copied: false,
+        shareOpen: false,
+        result: null,
+      };
+
+      const app = document.querySelector("#app");
+
+      function todayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+      }
+
+      function hashString(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i += 1) {
+          h ^= str.charCodeAt(i);
+          h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+        }
+        return Math.abs(h >>> 0);
+      }
+
+      function pick(arr, seed, offset = 0) {
+        return arr[(seed + offset * 97) % arr.length];
+      }
+
+      function clamp(n, min, max) {
+        return Math.max(min, Math.min(max, n));
+      }
+
+      function initStreak() {
+        const key = "tender-almanac-static-streak";
+        const today = todayKey();
+        let count = 1;
+        try {
+          const raw = localStorage.getItem(key);
+          let data = raw ? JSON.parse(raw) : { last: "", count: 0 };
+          if (data.last !== today) {
+            const lastDate = data.last ? new Date(data.last) : null;
+            const diff = lastDate ? Math.round((new Date(today) - lastDate) / 86400000) : 999;
+            data = { last: today, count: diff === 1 ? (data.count || 0) + 1 : 1 };
+            localStorage.setItem(key, JSON.stringify(data));
+          }
+          count = data.count || 1;
+        } catch {
+          count = 1;
+        }
+        document.querySelector("#streak").textContent = `连续查看 ${count} 天`;
+      }
+
+      function setStep(step) {
+        state.step = step;
+        render();
+      }
+
+      function startQuiz() {
+        state.answers = [];
+        state.result = null;
+        state.shareOpen = false;
+        setStep("quiz");
+      }
+
+      function chooseAnswer(index) {
+        state.answers.push(index);
+        if (state.answers.length === questions.length) {
+          state.result = buildResult();
+          state.step = "result";
+        }
+        render();
+      }
+
+      function undoAnswer() {
+        state.answers.pop();
+        render();
+      }
+
+      function buildResult() {
+        const score = { crazy: 0, luck: 0, action: 0, social: 0, rumination: 0, recovery: 0 };
+        state.answers.forEach((answerIndex, qIndex) => {
+          const option = questions[qIndex].options[answerIndex];
+          Object.entries(option.score).forEach(([key, value]) => {
+            score[key] += value;
+          });
+        });
+        const seed = hashString(`${todayKey()}-${state.params.mode}-${state.params.mood}-${state.params.zodiac}-${state.params.mbti}-${state.answers.join("")}`);
+        const type = resultTypes.find((item) => item.when(score, state.params));
+        const color = pick(colors, seed, 9);
+        return {
+          type,
+          match: 70 + (seed % 30),
+          dos: [pick(dosPool, seed, 1), pick(dosPool, seed, 2), pick(dosPool, seed, 3)],
+          avoids: [pick(avoidsPool, seed, 4), pick(avoidsPool, seed, 5), pick(avoidsPool, seed, 6)],
+          color,
+          item: pick(items, seed, 10),
+          direction: pick(directions, seed, 11),
+          time: pick(luckyTimes, seed, 12),
+          question: pick(painQuestions, seed, 7),
+          quote: pick(quotes, seed, 8),
+          metrics: {
+            精神浓度: clamp(38 + score.crazy * 8 + (seed % 9), 12, 99),
+            好运浓度: clamp(42 + score.luck * 9 + (seed % 13), 18, 99),
+            行动力: clamp(30 + score.action * 10 + (seed % 11), 8, 99),
+            社交电量: clamp(24 + score.social * 13 + (seed % 7), 5, 99),
+            内耗风险: clamp(28 + score.rumination * 10 + (seed % 10), 8, 99),
+            续命需求: clamp(35 + score.recovery * 8 + (seed % 12), 10, 99),
+          },
+        };
+      }
+
+      function shareText() {
+        const result = state.result;
+        if (!result) return "";
+        const insight = metricInsight(result.metrics);
+        return [
+          `嫩黄历｜${todayKey()}`,
+          `今日命格：${result.type.name}（${result.type.code}，匹配度 ${result.match}%）`,
+          `今日人设：${personaText(result)}`,
+          `结果归因：${resultReason(result)}`,
+          `宜：${result.dos.join("、")}`,
+          `忌：${result.avoids.join("、")}`,
+          `六维提示：最强 ${insight.top[0]}，最该照顾 ${insight.low[0]}`,
+          `幸运：${result.color.name} / ${result.item} / ${result.direction} / ${result.time}`,
+          `今日清醒：${result.quote}`,
+        ].join("\n");
+      }
+
+      async function copyResult() {
+        const text = shareText();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.left = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+        }
+        state.copied = true;
+        render();
+        setTimeout(() => {
+          state.copied = false;
+          render();
+        }, 1600);
+      }
+
+      async function shareResult() {
+        state.shareOpen = true;
+        render();
+      }
+
+      async function systemShareResult() {
+        const text = shareText();
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "嫩黄历", text });
+            return;
+          } catch {}
+        }
+        copyResult();
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char]));
+      }
+
+      function button(label, className, attrs = "") {
+        return `<button class="btn ${className || ""}" ${attrs}>${escapeHtml(label)}</button>`;
+      }
+
+      function metricInsight(metrics) {
+        const entries = Object.entries(metrics).sort((a, b) => b[1] - a[1]);
+        return { top: entries[0], low: entries[entries.length - 1] };
+      }
+
+      function personaText(result) {
+        const insight = metricInsight(result.metrics);
+        const top = insight.top[0].replace("浓度", "").replace("电量", "");
+        if (result.type.code === "MONEY") return "价值感上线，适合开口要资源";
+        if (result.type.code === "LOVE?") return "感情雷达开启，但别替别人写剧本";
+        if (result.type.code === "HEAL") return "低耗回血中，先把自己照顾回来";
+        if (result.type.code === "BOOM") return "短时高能，适合趁热处理关键事";
+        if (result.type.code === "CLEAR") return "清醒在线，适合把事情看明白";
+        return `${top}在线，今天先过成可修改版`;
+      }
+
+      function resultReason(result) {
+        const insight = metricInsight(result.metrics);
+        return `因为你选择了“${state.params.mood}”和“${state.params.modeLabel || modes.find((mode) => mode.id === state.params.mode)?.label || "普通"}”模式，系统判断今天${insight.top[0]}更突出，而${insight.low[0]}需要被照顾。`;
+      }
+
+      function quizHint(index) {
+        const left = questions.length - index - 1;
+        if (index === 0) return "第一题，先把今日人格开机。";
+        if (left === 0) return "最后一题，马上出签。";
+        if (left <= 2) return `再答 ${left + 1} 题，今日自救指南就好了。`;
+        return "命运正在加载，别太认真，也别太敷衍。";
+      }
+
+      function renderHome() {
+        return `
+          <section class="card">
+            <div class="hero">
+              <div class="hero-kicker"><span>今日小签</span><span>${todayKey()}</span></div>
+              <h1>嫩黄历</h1>
+              <p class="copy">抽一支今天的小黄签，看看宜做什么、忌躲什么，顺手给运气开个小窗。</p>
+            </div>
+            <div class="feature-row">
+              <div class="feature">今日命格</div>
+              <div class="feature">宜忌小签</div>
+              <div class="feature">好运补丁</div>
+            </div>
+            <p class="body-copy">不算大命，只看今天。让星座、MBTI 和一点点直觉，帮你把日子过顺一点。</p>
+            <div style="margin-top: 28px;">${button("开始今日测试", "", 'data-action="params"')}</div>
+          </section>
+        `;
+      }
+
+      function renderParams() {
+        const modeHtml = modes.map((mode) => `<button class="pill ${state.params.mode === mode.id ? "active" : ""}" data-mode="${mode.id}">${mode.label}</button>`).join("");
+        const moodHtml = moods.map((mood) => `<button class="pill ${state.params.mood === mood ? "active" : ""}" data-mood="${mood}">${mood}</button>`).join("");
+        const zodiacHtml = zodiacs.map((item) => `<option ${state.params.zodiac === item ? "selected" : ""}>${item}</option>`).join("");
+        const mbtiHtml = mbtis.map((item) => `<option ${state.params.mbti === item ? "selected" : ""}>${item}</option>`).join("");
+        return `
+          <section class="card">
+            <h2>先填一点今日参数</h2>
+            <p class="body-copy" style="margin-top: 8px;">选择今日模式、状态和 MBTI。星座负责仪式感，MBTI 负责让结果更像你。</p>
+            <div class="label">今日模式</div>
+            <div class="pill-grid">${modeHtml}</div>
+            <div class="label">今日状态</div>
+            <div class="pill-wrap">${moodHtml}</div>
+            <div class="label">星座</div>
+            <select id="zodiac">${zodiacHtml}</select>
+            <div class="label">MBTI</div>
+            <select id="mbti">${mbtiHtml}</select>
+            <div class="grid-2" style="margin-top: 28px;">
+              ${button("返回", "btn-soft", 'data-action="home"')}
+              ${button("进入测试", "", 'data-action="start"')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderQuiz() {
+        const index = state.answers.length;
+        const question = questions[index];
+        const options = question.options.map((option, idx) => `
+          <button class="option" data-answer="${idx}">
+            <span class="option-index">${String.fromCharCode(65 + idx)}</span>
+            <span>${escapeHtml(option.text)}</span>
+          </button>
+        `).join("");
+        return `
+          <section class="card">
+            <div class="question-head">
+              <span class="badge">${index + 1} / ${questions.length}</span>
+              <button class="link-btn" data-action="params">修改参数</button>
+            </div>
+            <div class="progress"><span style="width: ${((index + 1) / questions.length) * 100}%"></span></div>
+            <div class="quiz-hint">${escapeHtml(quizHint(index))}</div>
+            <h2>${escapeHtml(question.q)}</h2>
+            <div class="options">${options}</div>
+            <div class="grid-2" style="margin-top: 22px;">
+              ${button("上一题", "btn-soft", `data-action="undo" ${index === 0 ? "disabled" : ""}`)}
+              ${button("退出", "btn-quiet", 'data-action="params"')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderRadar(metrics) {
+        const labels = Object.keys(metrics);
+        const values = labels.map((label) => metrics[label]);
+        const insight = metricInsight(metrics);
+        const size = 300;
+        const center = size / 2;
+        const radius = 82;
+        const pointAt = (value, index, scale = 1) => {
+          const angle = -Math.PI / 2 + (index / labels.length) * Math.PI * 2;
+          const distance = radius * scale * (value / 100);
+          return {
+            x: center + Math.cos(angle) * distance,
+            y: center + Math.sin(angle) * distance,
+          };
+        };
+        const polygon = (scale) => labels.map((_, index) => {
+          const point = pointAt(100, index, scale);
+          return `${point.x},${point.y}`;
+        }).join(" ");
+        const dataPoints = labels.map((_, index) => {
+          const point = pointAt(values[index], index);
+          return `${point.x},${point.y}`;
+        }).join(" ");
+        const rings = [0.2, 0.4, 0.6, 0.8, 1].map((scale, index) => (
+          `<polygon points="${polygon(scale)}" fill="${index % 2 ? "#f4ead7" : "#fffaf0"}" stroke="#d9ccb5" stroke-width="1" />`
+        )).join("");
+        const axes = labels.map((_, index) => {
+          const point = pointAt(100, index);
+          return `<line x1="${center}" y1="${center}" x2="${point.x}" y2="${point.y}" stroke="#d9ccb5" stroke-width="1" />`;
+        }).join("");
+        const dots = labels.map((_, index) => {
+          const point = pointAt(values[index], index);
+          return `<circle cx="${point.x}" cy="${point.y}" r="4" fill="#b8893a" stroke="#fffaf0" stroke-width="2" />`;
+        }).join("");
+        const text = labels.map((label, index) => {
+          const point = pointAt(100, index, 1.28);
+          return `<text x="${point.x}" y="${point.y}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#4c5b50" font-weight="800">${escapeHtml(label)}</text>`;
+        }).join("");
+        return `
+          <div class="radar">
+            <svg viewBox="0 0 ${size} ${size}" role="img" aria-label="今日六维雷达图">
+              ${rings}
+              ${axes}
+              <polygon points="${dataPoints}" fill="rgba(184,137,58,0.24)" stroke="#b8893a" stroke-width="2.5" />
+              ${dots}
+              ${text}
+            </svg>
+            <div class="radar-note">今日最强：${escapeHtml(insight.top[0])} ${insight.top[1]}%；最该照顾：${escapeHtml(insight.low[0])} ${insight.low[1]}%。</div>
+          </div>
+        `;
+      }
+
+      function renderResult() {
+        const result = state.result;
+        const tags = result.type.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
+        return `
+          <section class="stack">
+            <div class="card result-hero">
+              <div class="kicker">你的今日命格</div>
+              <div class="result-title">${escapeHtml(result.type.name)}</div>
+              <div class="meta">${escapeHtml(result.type.code)} / 匹配度 ${result.match}%</div>
+              <div class="tags">${tags}</div>
+              <p class="result-copy">${escapeHtml(result.type.desc)}</p>
+              <div class="reason">${escapeHtml(resultReason(result))}</div>
+            </div>
+            <div class="mini-card">
+              <h3>今日宜忌</h3>
+              <div class="grid-2" style="margin-top: 14px;">
+                <div>
+                  <div class="patch-label">宜做</div>
+                  <ul class="list" style="margin-top: 8px;">${result.dos.map((item) => `<li>+ ${escapeHtml(item)}</li>`).join("")}</ul>
+                </div>
+                <div>
+                  <div class="patch-label">忌做</div>
+                  <ul class="list" style="margin-top: 8px;">${result.avoids.map((item) => `<li>- ${escapeHtml(item)}</li>`).join("")}</ul>
+                </div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <h3>今日六维</h3>
+              ${renderRadar(result.metrics)}
+            </div>
+            <div class="mini-card">
+              <h3>幸运补丁</h3>
+              <div class="patch-grid">
+                <div class="patch"><div class="patch-label">幸运色</div><div class="patch-value"><span class="swatch" style="background:${result.color.hex}"></span>${escapeHtml(result.color.name)}</div></div>
+                <div class="patch"><div class="patch-label">幸运物</div><div class="patch-value">${escapeHtml(result.item)}</div></div>
+                <div class="patch"><div class="patch-label">幸运方位</div><div class="patch-value">${escapeHtml(result.direction)}</div></div>
+                <div class="patch"><div class="patch-label">幸运时间</div><div class="patch-value">${escapeHtml(result.time)}</div></div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <h3>今日提醒</h3>
+              <div class="reminder-grid">
+                <div class="reminder-block">
+                  <strong>扎心问题</strong>
+                  <p class="large-text" style="margin-top:0;">${escapeHtml(result.question)}</p>
+                </div>
+                <div class="reminder-block">
+                  <strong>清醒一句</strong>
+                  <p class="large-text" style="margin-top:0;">${escapeHtml(result.quote)}</p>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2" style="padding-bottom: 24px;">
+              ${button("重新测试", "btn-soft", 'data-action="reset-home"')}
+              ${button("分享", "", 'data-action="share"')}
+            </div>
+            ${state.shareOpen ? renderShareModal() : ""}
+          </section>
+        `;
+      }
+
+      function renderShareModal() {
+        const result = state.result;
+        return `
+          <div class="modal-backdrop" data-action="close-share">
+            <div class="modal" role="dialog" aria-modal="true" aria-label="分享卡" data-modal>
+              <div class="modal-head">
+                <h3>分享卡</h3>
+                <button class="modal-close" data-action="close-share" aria-label="关闭">×</button>
+              </div>
+              <div class="share-card">
+                <div class="share-top"><span>嫩黄历</span><span>${todayKey()}</span></div>
+                <div class="share-title">${escapeHtml(result.type.name)}</div>
+                <div class="persona">${escapeHtml(personaText(result))}</div>
+                <div class="meta" style="color:#7b6a51;">${escapeHtml(result.type.code)} / 匹配度 ${result.match}%</div>
+                <div class="share-row">${escapeHtml(resultReason(result))}</div>
+                <div class="share-row"><strong>宜</strong> ${escapeHtml(result.dos[0])} ${escapeHtml(result.dos[1])}</div>
+                <div class="share-row"><strong>忌</strong> ${escapeHtml(result.avoids[0])} ${escapeHtml(result.avoids[1])}</div>
+                <p class="large-text">“${escapeHtml(result.quote)}”</p>
+              </div>
+              <div class="grid-2" style="margin-top: 14px;">
+                ${button(state.copied ? "已复制" : "复制文案", "btn-soft", 'data-action="copy"')}
+                ${button("系统分享", "", 'data-action="system-share"')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        if (state.step === "home") app.innerHTML = renderHome();
+        if (state.step === "params") app.innerHTML = renderParams();
+        if (state.step === "quiz") app.innerHTML = renderQuiz();
+        if (state.step === "result") app.innerHTML = renderResult();
+      }
+
+      document.addEventListener("click", (event) => {
+        const target = event.target.closest("button");
+        if (!target) {
+          if (event.target.dataset.action === "close-share") {
+            state.shareOpen = false;
+            render();
+          }
+          return;
+        }
+        if (target.closest("[data-modal]") && target.dataset.action !== "close-share") {
+          event.stopPropagation();
+        }
+        if (target.dataset.action === "home") setStep("home");
+        if (target.dataset.action === "reset-home") {
+          state.answers = [];
+          state.result = null;
+          state.shareOpen = false;
+          setStep("home");
+        }
+        if (target.dataset.action === "params") setStep("params");
+        if (target.dataset.action === "start") startQuiz();
+        if (target.dataset.action === "undo") undoAnswer();
+        if (target.dataset.action === "copy") copyResult();
+        if (target.dataset.action === "share") shareResult();
+        if (target.dataset.action === "system-share") systemShareResult();
+        if (target.dataset.action === "close-share") {
+          state.shareOpen = false;
+          render();
+        }
+        if (target.dataset.mode) {
+          state.params.mode = target.dataset.mode;
+          render();
+        }
+        if (target.dataset.mood) {
+          state.params.mood = target.dataset.mood;
+          render();
+        }
+        if (target.dataset.answer) chooseAnswer(Number(target.dataset.answer));
+      });
+
+      document.addEventListener("change", (event) => {
+        if (event.target.id === "zodiac") state.params.zodiac = event.target.value;
+        if (event.target.id === "mbti") state.params.mbti = event.target.value;
+      });
+
+      initStreak();
+      render();
+    </script>
+  </body>
+</html>
